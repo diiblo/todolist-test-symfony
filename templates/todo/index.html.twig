@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Todos{% endblock %}
+
+{% block body %}
+    <section class="space-y-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <h1 class="display-font text-3xl font-bold text-slate-900">Todo Board</h1>
+                <p class="mt-1 text-sm text-slate-600">Manage your task lists with a clean workflow.</p>
+            </div>
+            <a href="{{ path('app_todo_new') }}" class="btn-primary">Create Todo</a>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Title</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for todo in todos %}
+                    <tr>
+                        <td>#{{ todo.id }}</td>
+                        <td class="font-semibold text-slate-900">{{ todo.title }}</td>
+                        <td>
+                            <div class="flex flex-wrap gap-2">
+                                <a class="btn-secondary" href="{{ path('app_todo_show', {'id': todo.id}) }}">Show</a>
+                                <a class="btn-primary" href="{{ path('app_todo_edit', {'id': todo.id}) }}">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="py-8 text-center text-slate-500">No todos yet.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

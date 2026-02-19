@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Todo #{{ todo.id }}{% endblock %}
+
+{% block body %}
+    <section class="mx-auto max-w-3xl space-y-4">
+        <h1 class="display-font text-3xl font-bold text-slate-900">Todo Details</h1>
+        <div class="surface">
+            <dl class="grid gap-4 sm:grid-cols-3">
+                <div>
+                    <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Id</dt>
+                    <dd class="mt-1 text-slate-900">#{{ todo.id }}</dd>
+                </div>
+                <div class="sm:col-span-2">
+                    <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Title</dt>
+                    <dd class="mt-1 text-lg font-semibold text-slate-900">{{ todo.title }}</dd>
+                </div>
+            </dl>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <a class="btn-secondary" href="{{ path('app_todo_index') }}">Back to list</a>
+            <a class="btn-primary" href="{{ path('app_todo_edit', {'id': todo.id}) }}">Edit</a>
+            {{ include('todo/_delete_form.html.twig') }}
+        </div>
+    </section>
+{% endblock %}

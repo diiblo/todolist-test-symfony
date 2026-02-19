@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+    <section class="space-y-6">
+        <div>
+            <h1 class="display-font text-3xl font-bold text-slate-900">Dashboard</h1>
+            <p class="mt-1 text-sm text-slate-600">Welcome back. Manage your application modules from here.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div class="surface">
+                <p class="text-xs uppercase tracking-wide text-slate-500">Todos</p>
+                <p class="mt-2 text-4xl font-extrabold text-slate-900">{{ todoCount }}</p>
+                <a class="mt-4 inline-flex text-sm font-semibold text-teal-700 hover:text-teal-600" href="{{ path('app_todo_index') }}">Manage todos</a>
+            </div>
+            <div class="surface">
+                <p class="text-xs uppercase tracking-wide text-slate-500">Items</p>
+                <p class="mt-2 text-4xl font-extrabold text-slate-900">{{ itemCount }}</p>
+                <a class="mt-4 inline-flex text-sm font-semibold text-teal-700 hover:text-teal-600" href="{{ path('app_item_index') }}">Manage items</a>
+            </div>
+            {% if is_granted('ROLE_ADMIN') %}
+                <div class="surface">
+                    <p class="text-xs uppercase tracking-wide text-slate-500">Users</p>
+                    <p class="mt-2 text-4xl font-extrabold text-slate-900">{{ userCount }}</p>
+                    <a class="mt-4 inline-flex text-sm font-semibold text-teal-700 hover:text-teal-600" href="{{ path('app_user_index') }}">Manage users</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="surface">
+            <h2 class="display-font text-xl font-bold text-slate-900">Quick Actions</h2>
+            <div class="mt-4 flex flex-wrap gap-3">
+                <a class="btn-primary" href="{{ path('app_todo_new') }}">New Todo</a>
+                <a class="btn-secondary" href="{{ path('app_item_new') }}">New Item</a>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a class="btn-secondary" href="{{ path('app_user_new') }}">New User</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

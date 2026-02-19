@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Login{% endblock %}
+
+{% block body %}
+    <section class="mx-auto max-w-md">
+        <div class="surface">
+            <h1 class="display-font text-3xl font-bold text-slate-900">Sign in</h1>
+            <p class="mt-1 text-sm text-slate-600">Access your task dashboard.</p>
+
+            <form method="post" class="mt-6 space-y-4">
+                {% if error %}
+                    <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                {% if app.user %}
+                    <div class="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-700">
+                        You are logged in as {{ app.user.userIdentifier }},
+                        <a class="font-semibold underline" href="{{ path('app_logout') }}">Logout</a>
+                    </div>
+                {% endif %}
+
+                <div>
+                    <label for="username" class="text-sm font-semibold text-slate-700">Email</label>
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" class="input-field" autocomplete="email" required autofocus>
+                </div>
+
+                <div>
+                    <label for="password" class="text-sm font-semibold text-slate-700">Password</label>
+                    <input type="password" name="_password" id="password" class="input-field" autocomplete="current-password" required>
+                </div>
+
+                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                <button class="btn-primary w-full" type="submit">Sign in</button>
+            </form>
+        </div>
+    </section>
+{% endblock %}

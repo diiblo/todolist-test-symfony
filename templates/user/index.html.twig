@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Users{% endblock %}
+
+{% block body %}
+    <section class="space-y-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <h1 class="display-font text-3xl font-bold text-slate-900">Users</h1>
+                <p class="mt-1 text-sm text-slate-600">Manage account records in one place.</p>
+            </div>
+            <a href="{{ path('app_user_new') }}" class="btn-primary">Create User</a>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Email</th>
+                    <th>Roles</th>
+                    <th>Name</th>
+                    <th>Birthday</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>#{{ user.id }}</td>
+                        <td class="font-semibold text-slate-900">{{ user.email }}</td>
+                        <td>{{ user.roles ? user.roles|join(', ') : '' }}</td>
+                        <td>{{ user.firstName }} {{ user.lastName }}</td>
+                        <td>{{ user.birthdayAt ? user.birthdayAt|date('Y-m-d') : '' }}</td>
+                        <td>
+                            <div class="flex flex-wrap gap-2">
+                                <a class="btn-secondary" href="{{ path('app_user_show', {'id': user.id}) }}">Show</a>
+                                <a class="btn-primary" href="{{ path('app_user_edit', {'id': user.id}) }}">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-500">No users yet.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

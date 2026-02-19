@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Todo{% endblock %}
+
+{% block body %}
+    <section class="mx-auto max-w-2xl space-y-4">
+        <h1 class="display-font text-3xl font-bold text-slate-900">Edit Todo</h1>
+        <div class="surface">
+            {{ include('todo/_form.html.twig', {'button_label': 'Update'}) }}
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+            <a class="btn-secondary" href="{{ path('app_todo_index') }}">Back to list</a>
+            {{ include('todo/_delete_form.html.twig') }}
+        </div>
+    </section>
+{% endblock %}

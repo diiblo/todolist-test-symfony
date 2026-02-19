@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User #{{ user.id }}{% endblock %}
+
+{% block body %}
+    <section class="mx-auto max-w-3xl space-y-4">
+        <h1 class="display-font text-3xl font-bold text-slate-900">User Profile</h1>
+        <div class="surface">
+            <dl class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Id</dt>
+                    <dd class="mt-1 text-slate-900">#{{ user.id }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Email</dt>
+                    <dd class="mt-1 text-slate-900">{{ user.email }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Roles</dt>
+                    <dd class="mt-1 text-slate-900">{{ user.roles ? user.roles|join(', ') : '' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Birthday</dt>
+                    <dd class="mt-1 text-slate-900">{{ user.birthdayAt ? user.birthdayAt|date('Y-m-d') : '' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">First Name</dt>
+                    <dd class="mt-1 text-slate-900">{{ user.firstName }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Last Name</dt>
+                    <dd class="mt-1 text-slate-900">{{ user.lastName }}</dd>
+                </div>
+            </dl>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <a class="btn-secondary" href="{{ path('app_user_index') }}">Back to list</a>
+            <a class="btn-primary" href="{{ path('app_user_edit', {'id': user.id}) }}">Edit</a>
+            {{ include('user/_delete_form.html.twig') }}
+        </div>
+    </section>
+{% endblock %}

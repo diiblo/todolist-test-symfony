@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Items{% endblock %}
+
+{% block body %}
+    <section class="space-y-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <h1 class="display-font text-3xl font-bold text-slate-900">Items</h1>
+                <p class="mt-1 text-sm text-slate-600">Detail-level tasks and notes linked to your todos.</p>
+            </div>
+            <a href="{{ path('app_item_new') }}" class="btn-primary">Create Item</a>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Content</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>#{{ item.id }}</td>
+                        <td class="font-semibold text-slate-900">{{ item.name }}</td>
+                        <td class="max-w-md truncate">{{ item.content }}</td>
+                        <td>{{ item.createdAt ? item.createdAt|date('Y-m-d H:i') : '' }}</td>
+                        <td>
+                            <div class="flex flex-wrap gap-2">
+                                <a class="btn-secondary" href="{{ path('app_item_show', {'id': item.id}) }}">Show</a>
+                                <a class="btn-primary" href="{{ path('app_item_edit', {'id': item.id}) }}">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-slate-500">No items yet.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

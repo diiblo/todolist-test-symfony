@@ -1,0 +1,6 @@
+{{ form_start(form, {attr: {class: 'space-y-5'}}) }}
+    {{ form_widget(form) }}
+    <div class="pt-2">
+        <button class="btn-primary" type="submit">{{ button_label|default('Save') }}</button>
+    </div>
+{{ form_end(form) }}

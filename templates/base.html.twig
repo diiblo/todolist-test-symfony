@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Todo Studio{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>✅</text></svg>">
+        {% block stylesheets %}{% endblock %}
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+        {% set currentRoute = app.request.attributes.get('_route') %}
+
+        {% if app.user %}
+            <div class="mx-auto flex min-h-screen w-full max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:px-8">
+                <aside class="surface hidden w-72 shrink-0 lg:block">
+                    <div class="mb-8">
+                        <p class="display-font text-2xl font-bold text-slate-900">TaskCanvas</p>
+                        <p class="mt-1 text-sm text-slate-600">Admin dashboard</p>
+                    </div>
+
+                    <nav class="space-y-2 text-sm font-semibold">
+                        <a href="{{ path('app_dashboard') }}" class="block rounded-xl px-3 py-2 {{ currentRoute == 'app_dashboard' ? 'bg-teal-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">Dashboard</a>
+                        <a href="{{ path('app_todo_index') }}" class="block rounded-xl px-3 py-2 {{ currentRoute starts with 'app_todo_' ? 'bg-teal-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">Todos</a>
+                        <a href="{{ path('app_item_index') }}" class="block rounded-xl px-3 py-2 {{ currentRoute starts with 'app_item_' ? 'bg-teal-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">Items</a>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a href="{{ path('app_user_index') }}" class="block rounded-xl px-3 py-2 {{ currentRoute starts with 'app_user_' ? 'bg-teal-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">Users</a>
+                        {% endif %}
+                    </nav>
+
+                    <div class="mt-8 rounded-xl bg-slate-100 p-3">
+                        <p class="text-xs uppercase tracking-wide text-slate-500">Connected as</p>
+                        <p class="mt-1 truncate font-semibold text-slate-800">{{ app.user.userIdentifier }}</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <a class="btn-danger w-full" href="{{ path('app_logout') }}">Logout</a>
+                    </div>
+                </aside>
+
+                <div class="min-w-0 flex-1">
+                    <header class="surface mb-6 flex flex-wrap items-center justify-between gap-3 lg:hidden">
+                        <a href="{{ path('app_dashboard') }}" class="display-font text-xl font-bold text-slate-900">TaskCanvas</a>
+                        <div class="flex flex-wrap gap-2">
+                            <a class="btn-secondary" href="{{ path('app_dashboard') }}">Dashboard</a>
+                            <a class="btn-secondary" href="{{ path('app_todo_index') }}">Todos</a>
+                            <a class="btn-secondary" href="{{ path('app_item_index') }}">Items</a>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <a class="btn-secondary" href="{{ path('app_user_index') }}">Users</a>
+                            {% endif %}
+                            <a class="btn-danger" href="{{ path('app_logout') }}">Logout</a>
+                        </div>
+                    </header>
+
+                    {% for type, messages in app.flashes %}
+                        {% for message in messages %}
+                            <div class="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">{{ message }}</div>
+                        {% endfor %}
+                    {% endfor %}
+
+                    <main>
+                        {{ block('body') }}
+                    </main>
+                </div>
+            </div>
+        {% else %}
+            <div class="mx-auto flex min-h-screen w-full max-w-6xl items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
+                <main class="w-full max-w-2xl">
+                    {{ block('body') }}
+                </main>
+            </div>
+        {% endif %}
+    </body>
+</html>

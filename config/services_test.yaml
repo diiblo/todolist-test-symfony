@@ -1,0 +1,33 @@
+services:
+    api_platform.doctrine.orm.state.collection_provider:
+        class: App\Tests\Api\Mock\MockDoctrineStateProvider
+        tags:
+            - { name: 'api_platform.state_provider', priority: -100, key: 'api_platform.doctrine.orm.state.collection_provider' }
+            - { name: 'api_platform.state_provider', priority: -100, key: 'ApiPlatform\Doctrine\Orm\State\CollectionProvider' }
+
+    api_platform.doctrine.orm.state.item_provider:
+        class: App\Tests\Api\Mock\MockDoctrineStateProvider
+        tags:
+            - { name: 'api_platform.state_provider', priority: -100, key: 'api_platform.doctrine.orm.state.item_provider' }
+            - { name: 'api_platform.state_provider', priority: -100, key: 'ApiPlatform\Doctrine\Orm\State\ItemProvider' }
+
+    api_platform.doctrine.orm.state.persist_processor:
+        class: App\Tests\Api\Mock\MockDoctrineStateProcessor
+        arguments:
+            $remove: false
+        tags:
+            - { name: 'api_platform.state_processor', priority: -100, key: 'api_platform.doctrine.orm.state.persist_processor' }
+            - { name: 'api_platform.state_processor', priority: -100, key: 'ApiPlatform\Doctrine\Common\State\PersistProcessor' }
+
+    api_platform.doctrine.orm.state.remove_processor:
+        class: App\Tests\Api\Mock\MockDoctrineStateProcessor
+        arguments:
+            $remove: true
+        tags:
+            - { name: 'api_platform.state_processor', priority: -100, key: 'api_platform.doctrine.orm.state.remove_processor' }
+            - { name: 'api_platform.state_processor', priority: -100, key: 'ApiPlatform\Doctrine\Common\State\RemoveProcessor' }
+
+    doctrine.orm.validator.unique:
+        class: App\Tests\Api\Mock\NoopUniqueEntityValidator
+        tags:
+            - { name: 'validator.constraint_validator', alias: 'doctrine.orm.validator.unique' }
